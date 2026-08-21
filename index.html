@@ -2,29 +2,46 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover"
+  >
+
   <title>RMAX HUB • Future Tools Dashboard</title>
-  <!-- Google Fonts: Inter + Poppins hybrid feel -->
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
-  <!-- Tailwind via CDN + custom layer for neon vibes -->
+
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  >
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Poppins:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Lucide Icons -->
+
   <script src="https://unpkg.com/lucide@latest"></script>
+
   <style>
-    /* Custom scrollbar - blue neon */
     ::-webkit-scrollbar {
       width: 6px;
     }
+
     ::-webkit-scrollbar-track {
       background: #0a0a0f;
     }
+
     ::-webkit-scrollbar-thumb {
       background: #1e3a8a;
       border-radius: 12px;
       box-shadow: 0 0 12px #3b82f6;
     }
+
     ::-webkit-scrollbar-thumb:hover {
       background: #2563eb;
       box-shadow: 0 0 18px #60a5fa;
@@ -36,7 +53,12 @@
 
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at 30% 10%, #0f172a 0%, #030712 90%);
+      background:
+        radial-gradient(
+          circle at 30% 10%,
+          #0f172a 0%,
+          #030712 90%
+        );
       margin: 0;
       min-height: 100vh;
       color: #e2e8f0;
@@ -44,69 +66,84 @@
       overflow-x: hidden;
     }
 
-    /* Ambient light blue glow background effect */
     .ambient-glow {
       position: fixed;
       top: -20%;
       left: -10%;
       width: 70vw;
       height: 70vh;
-      background: radial-gradient(circle at 30% 40%, rgba(59, 130, 246, 0.12) 0%, transparent 70%);
+      background:
+        radial-gradient(
+          circle at 30% 40%,
+          rgba(59, 130, 246, 0.12) 0%,
+          transparent 70%
+        );
       filter: blur(80px);
       z-index: 0;
       pointer-events: none;
     }
+
     .ambient-glow-right {
       position: fixed;
       bottom: -15%;
       right: -5%;
       width: 60vw;
       height: 60vh;
-      background: radial-gradient(circle at 70% 50%, rgba(6, 182, 212, 0.08) 0%, transparent 70%);
+      background:
+        radial-gradient(
+          circle at 70% 50%,
+          rgba(6, 182, 212, 0.08) 0%,
+          transparent 70%
+        );
       filter: blur(90px);
       z-index: 0;
       pointer-events: none;
     }
 
-    /* Glassmorphism card base */
     .glass-card {
       background: rgba(15, 23, 42, 0.65);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid rgba(56, 189, 248, 0.12);
-      box-shadow: 0 20px 35px -15px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(56, 189, 248, 0.08);
-      transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+      box-shadow:
+        0 20px 35px -15px rgba(0, 0, 0, 0.7),
+        0 0 0 1px rgba(56, 189, 248, 0.08);
+      transition:
+        all 0.3s cubic-bezier(
+          0.23,
+          1,
+          0.32,
+          1
+        );
     }
 
-    .glass-card:hover {
+    .glass-card:not(.disabled-card):hover {
       border-color: rgba(59, 130, 246, 0.45);
-      box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.8), 0 0 25px -6px rgba(37, 99, 235, 0.5);
+      box-shadow:
+        0 25px 45px -12px rgba(0, 0, 0, 0.8),
+        0 0 25px -6px rgba(37, 99, 235, 0.5);
       transform: translateY(-6px);
       background: rgba(20, 30, 50, 0.7);
     }
 
-    /* coming soon card */
-    .glass-card.coming-soon {
+    .glass-card.disabled-card {
       opacity: 0.7;
       cursor: not-allowed;
       filter: grayscale(30%);
     }
-    .glass-card.coming-soon:hover {
-      transform: translateY(-3px);
-      border-color: rgba(100, 116, 139, 0.35);
-      box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.7);
-    }
 
-    /* neon button */
     .neon-btn {
       background: rgba(15, 23, 42, 0.7);
       border: 1px solid rgba(59, 130, 246, 0.5);
       color: #bfdbfe;
-      box-shadow: 0 4px 18px -6px rgba(37, 99, 235, 0.35);
+      box-shadow:
+        0 4px 18px -6px
+        rgba(37, 99, 235, 0.35);
       backdrop-filter: blur(8px);
       transition: 0.25s ease;
     }
-    .neon-btn:hover {
+
+    .neon-btn:hover:not(:disabled) {
       background: rgba(30, 58, 138, 0.8);
       border-color: #60a5fa;
       box-shadow: 0 0 22px #2563eb;
@@ -114,27 +151,25 @@
       transform: scale(1.02);
     }
 
-    .neon-btn.disabled-btn {
+    .neon-btn.disabled-btn,
+    .neon-btn:disabled {
       border-color: rgba(100, 116, 139, 0.4);
       color: #64748b;
       box-shadow: none;
       cursor: not-allowed;
     }
-    .neon-btn.disabled-btn:hover {
-      background: rgba(15, 23, 42, 0.7);
-      border-color: rgba(100, 116, 139, 0.4);
-      box-shadow: none;
-      transform: none;
-      color: #64748b;
-    }
 
-    /* Mouse glow effect */
     .mouse-glow-circle {
       position: fixed;
       width: 380px;
       height: 380px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(59,130,246,0.18) 0%, transparent 70%);
+      background:
+        radial-gradient(
+          circle,
+          rgba(59, 130, 246, 0.18) 0%,
+          transparent 70%
+        );
       pointer-events: none;
       z-index: 1;
       transform: translate(-50%, -50%);
@@ -142,311 +177,1379 @@
       will-change: left, top;
     }
 
-    /* reveal animation */
     .reveal {
       opacity: 0;
       transform: translateY(28px);
-      transition: opacity 0.7s cubic-bezier(0.15, 0.9, 0.25, 1), transform 0.7s cubic-bezier(0.15, 0.9, 0.25, 1);
+      transition:
+        opacity 0.7s cubic-bezier(
+          0.15,
+          0.9,
+          0.25,
+          1
+        ),
+        transform 0.7s cubic-bezier(
+          0.15,
+          0.9,
+          0.25,
+          1
+        );
     }
+
     .reveal.visible {
       opacity: 1;
       transform: translateY(0);
     }
 
-    /* typography */
-    h1, h2, .logo-text {
+    h1,
+    h2,
+    .logo-text {
       font-family: 'Poppins', 'Inter', sans-serif;
       letter-spacing: -0.02em;
     }
 
     .text-neon {
-      background: linear-gradient(135deg, #60a5fa 0%, #22d3ee 80%);
+      background:
+        linear-gradient(
+          135deg,
+          #60a5fa 0%,
+          #22d3ee 80%
+        );
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
     }
 
-    /* logo image */
     .logo-img {
       width: 38px;
       height: 38px;
       border-radius: 10px;
       object-fit: cover;
-      box-shadow: 0 0 20px rgba(59, 130, 246, 0.6);
-      border: 1.5px solid rgba(56, 189, 248, 0.4);
+      box-shadow:
+        0 0 20px
+        rgba(59, 130, 246, 0.6);
+      border:
+        1.5px solid
+        rgba(56, 189, 248, 0.4);
     }
 
-    /* badge */
     .badge-online {
       background: rgba(34, 197, 94, 0.15);
       color: #4ade80;
-      border: 1px solid rgba(74, 222, 128, 0.3);
+      border:
+        1px solid
+        rgba(74, 222, 128, 0.3);
     }
-    .badge-soon {
+
+    .badge-offline {
       background: rgba(148, 163, 184, 0.1);
       color: #94a3b8;
-      border: 1px solid rgba(148, 163, 184, 0.2);
+      border:
+        1px solid
+        rgba(148, 163, 184, 0.2);
     }
   </style>
 </head>
+
 <body class="antialiased relative">
 
-  <!-- Ambient light layers -->
   <div class="ambient-glow"></div>
-  <div class="ambient-glow-right"></div>
-  
-  <!-- Mouse glow effect -->
-  <div id="mouseGlow" class="mouse-glow-circle" style="opacity: 0.7; left: 50%; top: 30%;"></div>
 
-  <!-- Main container -->
-  <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-6">
-    
-    <!-- Navbar -->
-    <nav class="flex items-center justify-between py-4 mb-8 sm:mb-14 reveal">
+  <div class="ambient-glow-right"></div>
+
+  <div
+    id="mouseGlow"
+    class="mouse-glow-circle"
+    style="opacity:0.7;left:50%;top:30%;"
+  ></div>
+
+
+  <div
+    class="relative z-10 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-6"
+  >
+
+    <!-- NAVBAR -->
+
+    <nav
+      class="flex items-center justify-between py-4 mb-8 sm:mb-14 reveal"
+    >
+
       <div class="flex items-center gap-3">
-        <img src="https://files.catbox.moe/5gzg9h.jpg" alt="RMAX Logo" class="logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-blue-600 to-cyan-400 shadow-[0_0_18px_#3b82f6] items-center justify-center font-bold text-black text-lg hidden" style="display: none;">⚡</div>
-        <span class="text-2xl font-bold tracking-tight text-white drop-shadow-[0_0_12px_rgba(59,130,246,0.7)] logo-text">RMAX</span>
+
+        <img
+          src="https://files.catbox.moe/5gzg9h.jpg"
+          alt="RMAX Logo"
+          class="logo-img"
+        >
+
+        <div
+          id="logoFallback"
+          class="w-9 h-9 rounded-lg bg-gradient-to-br from-blue-600 to-cyan-400 shadow-[0_0_18px_#3b82f6] items-center justify-center font-bold text-black text-lg hidden"
+        >
+          ⚡
+        </div>
+
+        <span
+          class="text-2xl font-bold tracking-tight text-white drop-shadow-[0_0_12px_rgba(59,130,246,0.7)] logo-text"
+        >
+          RMAX
+        </span>
+
       </div>
-      <div class="hidden sm:flex items-center gap-8 text-sm font-medium text-gray-300">
-        <a href="#" class="hover:text-cyan-300 transition-colors duration-200 border-b border-transparent hover:border-cyan-400/60 pb-0.5">Home</a>
-        <a href="#" class="hover:text-cyan-300 transition-colors duration-200 border-b border-transparent hover:border-cyan-400/60 pb-0.5">Tools</a>
-        <a href="#" class="hover:text-cyan-300 transition-colors duration-200 border-b border-transparent hover:border-cyan-400/60 pb-0.5">About</a>
+
+
+      <div
+        class="hidden sm:flex items-center gap-8 text-sm font-medium text-gray-300"
+      >
+
+        <a
+          href="#"
+          class="hover:text-cyan-300 transition-colors duration-200 border-b border-transparent hover:border-cyan-400/60 pb-0.5"
+        >
+          Home
+        </a>
+
+        <a
+          href="#toolsSection"
+          class="hover:text-cyan-300 transition-colors duration-200 border-b border-transparent hover:border-cyan-400/60 pb-0.5"
+        >
+          Tools
+        </a>
+
+        <a
+          href="#"
+          class="hover:text-cyan-300 transition-colors duration-200 border-b border-transparent hover:border-cyan-400/60 pb-0.5"
+        >
+          About
+        </a>
+
       </div>
+
+
       <div class="sm:hidden text-blue-300">
-        <i data-lucide="menu" class="w-7 h-7"></i>
+
+        <i
+          data-lucide="menu"
+          class="w-7 h-7"
+        ></i>
+
       </div>
+
     </nav>
 
-    <!-- Hero section -->
-    <section class="flex flex-col items-center text-center mb-16 sm:mb-24 reveal">
-      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-blue-500/30 bg-blue-950/30 backdrop-blur-md text-xs sm:text-sm font-medium text-blue-200 mb-6 shadow-[0_0_18px_rgba(59,130,246,0.25)]">
-        <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span> ACCESS HUB v2.0
+
+    <!-- HERO -->
+
+    <section
+      class="flex flex-col items-center text-center mb-16 sm:mb-24 reveal"
+    >
+
+      <div
+        class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-blue-500/30 bg-blue-950/30 backdrop-blur-md text-xs sm:text-sm font-medium text-blue-200 mb-6 shadow-[0_0_18px_rgba(59,130,246,0.25)]"
+      >
+
+        <span
+          class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"
+        ></span>
+
+        ACCESS HUB v2.0
+
       </div>
-      <h1 class="text-5xl sm:text-7xl md:text-8xl font-extrabold tracking-tight text-white leading-[1.1] mb-4">
-        <span class="text-neon drop-shadow-[0_0_35px_rgba(34,211,238,0.5)]">RMAX</span> <span class="text-white/90">HUB</span>
+
+
+      <h1
+        class="text-5xl sm:text-7xl md:text-8xl font-extrabold tracking-tight text-white leading-[1.1] mb-4"
+      >
+
+        <span
+          class="text-neon drop-shadow-[0_0_35px_rgba(34,211,238,0.5)]"
+        >
+          RMAX
+        </span>
+
+        <span class="text-white/90">
+          HUB
+        </span>
+
       </h1>
-      <p class="text-lg sm:text-xl text-gray-300 max-w-2xl mb-8 font-light tracking-wide">
-        All Tools Access In One Place • <span class="text-blue-300 font-medium">Futuristic dashboard ecosystem</span>
+
+
+      <p
+        class="text-lg sm:text-xl text-gray-300 max-w-2xl mb-8 font-light tracking-wide"
+      >
+
+        All Tools Access In One Place •
+
+        <span class="text-blue-300 font-medium">
+          Futuristic dashboard ecosystem
+        </span>
+
       </p>
-      <button class="neon-btn px-8 py-3 rounded-xl text-base font-semibold flex items-center gap-2 group" onclick="document.querySelector('.grid').scrollIntoView({behavior:'smooth', block:'start'})">
-        <span>Explore Tools</span>
-        <i data-lucide="arrow-right" class="w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
+
+
+      <button
+        id="exploreBtn"
+        class="neon-btn px-8 py-3 rounded-xl text-base font-semibold flex items-center gap-2 group"
+      >
+
+        <span>
+          Explore Tools
+        </span>
+
+        <i
+          data-lucide="arrow-right"
+          class="w-5 h-5 group-hover:translate-x-1 transition-transform"
+        ></i>
+
       </button>
+
     </section>
 
-    <!-- Tools grid section -->
-    <section class="mb-20 reveal">
-      <div class="flex items-center gap-3 mb-8 sm:mb-10">
-        <div class="h-7 w-1.5 bg-gradient-to-b from-blue-500 to-cyan-400 rounded-full shadow-[0_0_12px_#3b82f6]"></div>
-        <h2 class="text-2xl sm:text-3xl font-semibold text-white tracking-tight">Core <span class="text-blue-400">Modules</span></h2>
-      </div>
-      
-      <!-- Grid card modern -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-7">
-        
-        <!-- Card 1: PING ANALYZER (ONLINE) -->
-        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between group cursor-pointer reveal" data-link="https://ping-rmax.vercel.app/">
-          <div class="flex items-start justify-between mb-5">
-            <div class="p-3 bg-blue-900/30 rounded-xl border border-blue-400/20 shadow-[0_0_14px_rgba(37,99,235,0.4)]">
-              <i data-lucide="activity" class="w-7 h-7 text-cyan-300"></i>
-            </div>
-            <span class="text-xs font-semibold px-3 py-1 rounded-full badge-online">ONLINE</span>
-          </div>
-          <h3 class="text-xl font-semibold text-white mb-2">PING ANALYZER</h3>
-          <p class="text-gray-400 text-sm leading-relaxed mb-5">Real-time latency monitor with Windows 11 style graph & history log.</p>
-          <div class="flex items-center justify-between mt-auto">
-            <span class="text-blue-300 text-xs flex items-center gap-1"><span class="w-1.5 h-1.5 bg-green-400 rounded-full animate-pulse"></span> active</span>
-            <button class="neon-btn text-xs px-4 py-2 rounded-lg flex items-center gap-1.5 open-link-btn">
-              Open <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-            </button>
-          </div>
-        </div>
 
-        <!-- Card 2: VISUAL GENERATOR (ONLINE) -->
-        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between group cursor-pointer reveal" data-link="https://iqc-rmax.vercel.app/">
-          <div class="flex items-start justify-between mb-5">
-            <div class="p-3 bg-blue-900/30 rounded-xl border border-blue-400/20 shadow-[0_0_14px_rgba(37,99,235,0.4)]">
-              <i data-lucide="sparkles" class="w-7 h-7 text-cyan-300"></i>
-            </div>
-            <span class="text-xs font-semibold px-3 py-1 rounded-full badge-online">ONLINE</span>
-          </div>
-          <h3 class="text-xl font-semibold text-white mb-2">VISUAL GENERATOR</h3>
-          <p class="text-gray-400 text-sm leading-relaxed mb-5">AI-powered fake iPhone chat image generator with custom styling.</p>
-          <div class="flex items-center justify-between mt-auto">
-            <span class="text-blue-300 text-xs flex items-center gap-1"><span class="w-1.5 h-1.5 bg-green-400 rounded-full animate-pulse"></span> active</span>
-            <button class="neon-btn text-xs px-4 py-2 rounded-lg flex items-center gap-1.5 open-link-btn">
-              Open <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-            </button>
-          </div>
-        </div>
+    <!-- TOOLS -->
 
-        <!-- Card 3: PANEL (COMING SOON) -->
-        <div class="glass-card coming-soon rounded-2xl p-6 flex flex-col justify-between group reveal">
-          <div class="flex items-start justify-between mb-5">
-            <div class="p-3 bg-slate-800/30 rounded-xl border border-slate-500/20 shadow-[0_0_14px_rgba(100,116,139,0.2)]">
-              <i data-lucide="layout-dashboard" class="w-7 h-7 text-slate-400"></i>
-            </div>
-            <span class="text-xs font-semibold px-3 py-1 rounded-full badge-soon">SOON</span>
-          </div>
-          <h3 class="text-xl font-semibold text-slate-300 mb-2">PANEL</h3>
-          <p class="text-slate-500 text-sm leading-relaxed mb-5">Central control interface with real-time metrics & command center.</p>
-          <div class="flex items-center justify-between mt-auto">
-            <span class="text-slate-500 text-xs flex items-center gap-1"><span class="w-1.5 h-1.5 bg-slate-500 rounded-full"></span> unavailable</span>
-            <button class="neon-btn disabled-btn text-xs px-4 py-2 rounded-lg flex items-center gap-1.5" disabled>
-              Soon <i data-lucide="clock" class="w-3.5 h-3.5"></i>
-            </button>
-          </div>
-        </div>
+    <section
+      id="toolsSection"
+      class="mb-20 reveal"
+    >
 
-        <!-- Card 4: TRACK IP (COMING SOON) -->
-        <div class="glass-card coming-soon rounded-2xl p-6 flex flex-col justify-between group reveal">
-          <div class="flex items-start justify-between mb-5">
-            <div class="p-3 bg-slate-800/30 rounded-xl border border-slate-500/20 shadow-[0_0_14px_rgba(100,116,139,0.2)]">
-              <i data-lucide="map-pin" class="w-7 h-7 text-slate-400"></i>
-            </div>
-            <span class="text-xs font-semibold px-3 py-1 rounded-full badge-soon">SOON</span>
-          </div>
-          <h3 class="text-xl font-semibold text-slate-300 mb-2">TRACK IP</h3>
-          <p class="text-slate-500 text-sm leading-relaxed mb-5">Advanced IP geolocation & network intelligence lookup.</p>
-          <div class="flex items-center justify-between mt-auto">
-            <span class="text-slate-500 text-xs flex items-center gap-1"><span class="w-1.5 h-1.5 bg-slate-500 rounded-full"></span> unavailable</span>
-            <button class="neon-btn disabled-btn text-xs px-4 py-2 rounded-lg flex items-center gap-1.5" disabled>
-              Soon <i data-lucide="clock" class="w-3.5 h-3.5"></i>
-            </button>
-          </div>
-        </div>
+      <div
+        class="flex items-center gap-3 mb-8 sm:mb-10"
+      >
 
-        <!-- Card 5: API HUB (COMING SOON) -->
-        <div class="glass-card coming-soon rounded-2xl p-6 flex flex-col justify-between group reveal">
-          <div class="flex items-start justify-between mb-5">
-            <div class="p-3 bg-slate-800/30 rounded-xl border border-slate-500/20 shadow-[0_0_14px_rgba(100,116,139,0.2)]">
-              <i data-lucide="terminal" class="w-7 h-7 text-slate-400"></i>
-            </div>
-            <span class="text-xs font-semibold px-3 py-1 rounded-full badge-soon">SOON</span>
-          </div>
-          <h3 class="text-xl font-semibold text-slate-300 mb-2">API HUB</h3>
-          <p class="text-slate-500 text-sm leading-relaxed mb-5">REST & GraphQL endpoints for seamless integration.</p>
-          <div class="flex items-center justify-between mt-auto">
-            <span class="text-slate-500 text-xs flex items-center gap-1"><span class="w-1.5 h-1.5 bg-slate-500 rounded-full"></span> unavailable</span>
-            <button class="neon-btn disabled-btn text-xs px-4 py-2 rounded-lg flex items-center gap-1.5" disabled>
-              Soon <i data-lucide="clock" class="w-3.5 h-3.5"></i>
-            </button>
-          </div>
-        </div>
+        <div
+          class="h-7 w-1.5 bg-gradient-to-b from-blue-500 to-cyan-400 rounded-full shadow-[0_0_12px_#3b82f6]"
+        ></div>
 
-        <!-- Card 6: CHECKER (COMING SOON) -->
-        <div class="glass-card coming-soon rounded-2xl p-6 flex flex-col justify-between group reveal">
-          <div class="flex items-start justify-between mb-5">
-            <div class="p-3 bg-slate-800/30 rounded-xl border border-slate-500/20 shadow-[0_0_14px_rgba(100,116,139,0.2)]">
-              <i data-lucide="check-circle" class="w-7 h-7 text-slate-400"></i>
-            </div>
-            <span class="text-xs font-semibold px-3 py-1 rounded-full badge-soon">SOON</span>
-          </div>
-          <h3 class="text-xl font-semibold text-slate-300 mb-2">CHECKER</h3>
-          <p class="text-slate-500 text-sm leading-relaxed mb-5">Bulk validation tool with proxy support & detailed logs.</p>
-          <div class="flex items-center justify-between mt-auto">
-            <span class="text-slate-500 text-xs flex items-center gap-1"><span class="w-1.5 h-1.5 bg-slate-500 rounded-full"></span> unavailable</span>
-            <button class="neon-btn disabled-btn text-xs px-4 py-2 rounded-lg flex items-center gap-1.5" disabled>
-              Soon <i data-lucide="clock" class="w-3.5 h-3.5"></i>
-            </button>
-          </div>
-        </div>
+        <h2
+          class="text-2xl sm:text-3xl font-semibold text-white tracking-tight"
+        >
+
+          Core
+
+          <span class="text-blue-400">
+            Modules
+          </span>
+
+        </h2>
 
       </div>
+
+
+      <div
+        id="toolsGrid"
+        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-7"
+      >
+
+
+        <!-- PING ANALYZER -->
+
+        <div
+          class="glass-card rounded-2xl p-6 flex flex-col justify-between group cursor-pointer reveal tool-card"
+          data-menu="pingAnalyzer"
+          data-default-link="https://ping-rmax.vercel.app/"
+        >
+
+          <div class="flex items-start justify-between mb-5">
+
+            <div
+              class="p-3 bg-blue-900/30 rounded-xl border border-blue-400/20 shadow-[0_0_14px_rgba(37,99,235,0.4)]"
+            >
+
+              <i
+                data-lucide="activity"
+                class="w-7 h-7 text-cyan-300"
+              ></i>
+
+            </div>
+
+
+            <span
+              class="status-badge text-xs font-semibold px-3 py-1 rounded-full"
+            >
+              LOADING
+            </span>
+
+          </div>
+
+
+          <h3
+            class="text-xl font-semibold text-white mb-2"
+          >
+            PING ANALYZER
+          </h3>
+
+
+          <p
+            class="text-gray-400 text-sm leading-relaxed mb-5"
+          >
+            Real-time latency monitor with Windows 11 style graph & history log.
+          </p>
+
+
+          <div
+            class="flex items-center justify-between mt-auto"
+          >
+
+            <span
+              class="status-text text-xs flex items-center gap-1"
+            >
+
+              <span
+                class="status-dot w-1.5 h-1.5 rounded-full"
+              ></span>
+
+              <span class="status-label">
+                loading
+              </span>
+
+            </span>
+
+
+            <button
+              class="neon-btn text-xs px-4 py-2 rounded-lg flex items-center gap-1.5 open-link-btn"
+            >
+
+              Open
+
+              <i
+                data-lucide="external-link"
+                class="w-3.5 h-3.5"
+              ></i>
+
+            </button>
+
+          </div>
+
+        </div>
+
+
+        <!-- VISUAL GENERATOR -->
+
+        <div
+          class="glass-card rounded-2xl p-6 flex flex-col justify-between group cursor-pointer reveal tool-card"
+          data-menu="visualGenerator"
+          data-default-link="https://iqc-rmax.vercel.app/"
+        >
+
+          <div class="flex items-start justify-between mb-5">
+
+            <div
+              class="p-3 bg-blue-900/30 rounded-xl border border-blue-400/20 shadow-[0_0_14px_rgba(37,99,235,0.4)]"
+            >
+
+              <i
+                data-lucide="sparkles"
+                class="w-7 h-7 text-cyan-300"
+              ></i>
+
+            </div>
+
+
+            <span
+              class="status-badge text-xs font-semibold px-3 py-1 rounded-full"
+            >
+              LOADING
+            </span>
+
+          </div>
+
+
+          <h3
+            class="text-xl font-semibold text-white mb-2"
+          >
+            VISUAL GENERATOR
+          </h3>
+
+
+          <p
+            class="text-gray-400 text-sm leading-relaxed mb-5"
+          >
+            IQC Canvas powered fake iPhone chat image generator with custom styling.
+          </p>
+
+
+          <div
+            class="flex items-center justify-between mt-auto"
+          >
+
+            <span
+              class="status-text text-xs flex items-center gap-1"
+            >
+
+              <span
+                class="status-dot w-1.5 h-1.5 rounded-full"
+              ></span>
+
+              <span class="status-label">
+                loading
+              </span>
+
+            </span>
+
+
+            <button
+              class="neon-btn text-xs px-4 py-2 rounded-lg flex items-center gap-1.5 open-link-btn"
+            >
+
+              Open
+
+              <i
+                data-lucide="external-link"
+                class="w-3.5 h-3.5"
+              ></i>
+
+            </button>
+
+          </div>
+
+        </div>
+
+
+        <!-- PANEL -->
+
+        <div
+          class="glass-card rounded-2xl p-6 flex flex-col justify-between group cursor-pointer reveal tool-card"
+          data-menu="panel"
+          data-default-link="#"
+        >
+
+          <div class="flex items-start justify-between mb-5">
+
+            <div
+              class="p-3 bg-slate-800/30 rounded-xl border border-slate-500/20"
+            >
+
+              <i
+                data-lucide="layout-dashboard"
+                class="w-7 h-7 text-slate-400"
+              ></i>
+
+            </div>
+
+
+            <span
+              class="status-badge text-xs font-semibold px-3 py-1 rounded-full"
+            >
+              LOADING
+            </span>
+
+          </div>
+
+
+          <h3
+            class="text-xl font-semibold text-white mb-2"
+          >
+            PANEL
+          </h3>
+
+
+          <p
+            class="text-gray-400 text-sm leading-relaxed mb-5"
+          >
+            Central control interface with real-time metrics & command center.
+          </p>
+
+
+          <div
+            class="flex items-center justify-between mt-auto"
+          >
+
+            <span
+              class="status-text text-xs flex items-center gap-1"
+            >
+
+              <span
+                class="status-dot w-1.5 h-1.5 rounded-full"
+              ></span>
+
+              <span class="status-label">
+                loading
+              </span>
+
+            </span>
+
+
+            <button
+              class="neon-btn text-xs px-4 py-2 rounded-lg flex items-center gap-1.5 open-link-btn"
+            >
+
+              Open
+
+              <i
+                data-lucide="external-link"
+                class="w-3.5 h-3.5"
+              ></i>
+
+            </button>
+
+          </div>
+
+        </div>
+
+
+        <!-- TRACK IP -->
+
+        <div
+          class="glass-card rounded-2xl p-6 flex flex-col justify-between group cursor-pointer reveal tool-card"
+          data-menu="trackIp"
+          data-default-link="#"
+        >
+
+          <div class="flex items-start justify-between mb-5">
+
+            <div
+              class="p-3 bg-slate-800/30 rounded-xl border border-slate-500/20"
+            >
+
+              <i
+                data-lucide="map-pin"
+                class="w-7 h-7 text-slate-400"
+              ></i>
+
+            </div>
+
+
+            <span
+              class="status-badge text-xs font-semibold px-3 py-1 rounded-full"
+            >
+              LOADING
+            </span>
+
+          </div>
+
+
+          <h3
+            class="text-xl font-semibold text-white mb-2"
+          >
+            TRACK IP
+          </h3>
+
+
+          <p
+            class="text-gray-400 text-sm leading-relaxed mb-5"
+          >
+            Advanced IP geolocation & network intelligence lookup.
+          </p>
+
+
+          <div
+            class="flex items-center justify-between mt-auto"
+          >
+
+            <span
+              class="status-text text-xs flex items-center gap-1"
+            >
+
+              <span
+                class="status-dot w-1.5 h-1.5 rounded-full"
+              ></span>
+
+              <span class="status-label">
+                loading
+              </span>
+
+            </span>
+
+
+            <button
+              class="neon-btn text-xs px-4 py-2 rounded-lg flex items-center gap-1.5 open-link-btn"
+            >
+
+              Open
+
+              <i
+                data-lucide="external-link"
+                class="w-3.5 h-3.5"
+              ></i>
+
+            </button>
+
+          </div>
+
+        </div>
+
+
+        <!-- API HUB -->
+
+        <div
+          class="glass-card rounded-2xl p-6 flex flex-col justify-between group cursor-pointer reveal tool-card"
+          data-menu="apiHub"
+          data-default-link="#"
+        >
+
+          <div class="flex items-start justify-between mb-5">
+
+            <div
+              class="p-3 bg-slate-800/30 rounded-xl border border-slate-500/20"
+            >
+
+              <i
+                data-lucide="terminal"
+                class="w-7 h-7 text-slate-400"
+              ></i>
+
+            </div>
+
+
+            <span
+              class="status-badge text-xs font-semibold px-3 py-1 rounded-full"
+            >
+              LOADING
+            </span>
+
+          </div>
+
+
+          <h3
+            class="text-xl font-semibold text-white mb-2"
+          >
+            API HUB
+          </h3>
+
+
+          <p
+            class="text-gray-400 text-sm leading-relaxed mb-5"
+          >
+            REST & GraphQL endpoints for seamless integration.
+          </p>
+
+
+          <div
+            class="flex items-center justify-between mt-auto"
+          >
+
+            <span
+              class="status-text text-xs flex items-center gap-1"
+            >
+
+              <span
+                class="status-dot w-1.5 h-1.5 rounded-full"
+              ></span>
+
+              <span class="status-label">
+                loading
+              </span>
+
+            </span>
+
+
+            <button
+              class="neon-btn text-xs px-4 py-2 rounded-lg flex items-center gap-1.5 open-link-btn"
+            >
+
+              Open
+
+              <i
+                data-lucide="external-link"
+                class="w-3.5 h-3.5"
+              ></i>
+
+            </button>
+
+          </div>
+
+        </div>
+
+
+        <!-- CHECKER -->
+
+        <div
+          class="glass-card rounded-2xl p-6 flex flex-col justify-between group cursor-pointer reveal tool-card"
+          data-menu="checker"
+          data-default-link="#"
+        >
+
+          <div class="flex items-start justify-between mb-5">
+
+            <div
+              class="p-3 bg-slate-800/30 rounded-xl border border-slate-500/20"
+            >
+
+              <i
+                data-lucide="check-circle"
+                class="w-7 h-7 text-slate-400"
+              ></i>
+
+            </div>
+
+
+            <span
+              class="status-badge text-xs font-semibold px-3 py-1 rounded-full"
+            >
+              LOADING
+            </span>
+
+          </div>
+
+
+          <h3
+            class="text-xl font-semibold text-white mb-2"
+          >
+            CHECKER
+          </h3>
+
+
+          <p
+            class="text-gray-400 text-sm leading-relaxed mb-5"
+          >
+            Bulk validation tool with detailed logs.
+          </p>
+
+
+          <div
+            class="flex items-center justify-between mt-auto"
+          >
+
+            <span
+              class="status-text text-xs flex items-center gap-1"
+            >
+
+              <span
+                class="status-dot w-1.5 h-1.5 rounded-full"
+              ></span>
+
+              <span class="status-label">
+                loading
+              </span>
+
+            </span>
+
+
+            <button
+              class="neon-btn text-xs px-4 py-2 rounded-lg flex items-center gap-1.5 open-link-btn"
+            >
+
+              Open
+
+              <i
+                data-lucide="external-link"
+                class="w-3.5 h-3.5"
+              ></i>
+
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
     </section>
 
-    <!-- Footer elegan minimalis -->
-    <footer class="border-t border-blue-900/40 pt-8 pb-6 flex flex-col sm:flex-row items-center justify-between text-sm text-gray-500 reveal">
-      <div class="flex items-center gap-2 mb-4 sm:mb-0">
-        <span class="text-blue-400 font-semibold">RMAX</span> <span class="text-gray-600">© 2026 HUB</span>
+
+    <!-- FOOTER -->
+
+    <footer
+      class="border-t border-blue-900/40 pt-8 pb-6 flex flex-col sm:flex-row items-center justify-between text-sm text-gray-500 reveal"
+    >
+
+      <div
+        class="flex items-center gap-2 mb-4 sm:mb-0"
+      >
+
+        <span class="text-blue-400 font-semibold">
+          RMAX
+        </span>
+
+        <span class="text-gray-600">
+          © 2026 HUB
+        </span>
+
       </div>
+
+
       <div class="flex gap-6">
-        <a href="#" class="hover:text-cyan-300 transition-colors">Privacy</a>
-        <a href="#" class="hover:text-cyan-300 transition-colors">Docs</a>
-        <a href="#" class="hover:text-cyan-300 transition-colors">Status</a>
+
+        <a
+          href="#"
+          class="hover:text-cyan-300 transition-colors"
+        >
+          Privacy
+        </a>
+
+        <a
+          href="#"
+          class="hover:text-cyan-300 transition-colors"
+        >
+          Docs
+        </a>
+
+        <a
+          href="#"
+          class="hover:text-cyan-300 transition-colors"
+        >
+          Status
+        </a>
+
       </div>
+
     </footer>
+
   </div>
 
+
   <script>
-    (function() {
-      // Initialize Lucide icons
+    (async function() {
+
+      /*
+        INIT ICONS
+      */
+
       lucide.createIcons();
 
-      // Mouse glow effect
-      const mouseGlow = document.getElementById('mouseGlow');
-      if (mouseGlow) {
-        document.addEventListener('mousemove', (e) => {
-          mouseGlow.style.left = e.clientX + 'px';
-          mouseGlow.style.top = e.clientY + 'px';
-          mouseGlow.style.opacity = '0.7';
-        });
-        document.addEventListener('mouseleave', () => {
-          mouseGlow.style.opacity = '0';
-        });
-      }
 
-      // Reveal on scroll animation
-      const revealElements = document.querySelectorAll('.reveal');
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
+      /*
+        EXPLORE BUTTON
+      */
+
+      const exploreBtn =
+        document.getElementById("exploreBtn");
+
+      const toolsSection =
+        document.getElementById("toolsSection");
+
+      if (exploreBtn && toolsSection) {
+
+        exploreBtn.addEventListener(
+          "click",
+          () => {
+
+            toolsSection.scrollIntoView({
+              behavior: "smooth",
+              block: "start"
+            });
+
           }
-        });
-      }, { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
-
-      revealElements.forEach(el => observer.observe(el));
-
-      // Handle card clicks & button clicks to open link (ONLY for online cards)
-      const cards = document.querySelectorAll('.glass-card[data-link]');
-      
-      function openLink(url) {
-        if (url && url !== '#' && !url.includes('example.com')) {
-          window.open(url, '_blank');
-        }
+        );
       }
+
+
+      /*
+        MOUSE GLOW
+      */
+
+      const mouseGlow =
+        document.getElementById("mouseGlow");
+
+      if (mouseGlow) {
+
+        document.addEventListener(
+          "mousemove",
+          (e) => {
+
+            mouseGlow.style.left =
+              e.clientX + "px";
+
+            mouseGlow.style.top =
+              e.clientY + "px";
+
+            mouseGlow.style.opacity =
+              "0.7";
+
+          }
+        );
+
+
+        document.addEventListener(
+          "mouseleave",
+          () => {
+
+            mouseGlow.style.opacity =
+              "0";
+
+          }
+        );
+      }
+
+
+      /*
+        LOGO FALLBACK
+      */
+
+      const logoImg =
+        document.querySelector(".logo-img");
+
+      const logoFallback =
+        document.getElementById("logoFallback");
+
+      if (logoImg) {
+
+        logoImg.addEventListener(
+          "error",
+          function() {
+
+            this.style.display =
+              "none";
+
+            if (logoFallback) {
+
+              logoFallback.classList.remove(
+                "hidden"
+              );
+
+              logoFallback.style.display =
+                "flex";
+            }
+
+          }
+        );
+      }
+
+
+      /*
+        LOAD SETTINGS.JSON
+      */
+
+      let settings;
+
+      try {
+
+        const response =
+          await fetch(
+            "/settings.json?_=" + Date.now(),
+            {
+              cache: "no-store"
+            }
+          );
+
+
+        if (!response.ok) {
+
+          throw new Error(
+            "settings.json tidak ditemukan"
+          );
+        }
+
+
+        settings =
+          await response.json();
+
+
+        console.log(
+          "RMAX SETTINGS:",
+          settings
+        );
+
+      } catch (error) {
+
+        console.error(
+          "Gagal load settings:",
+          error
+        );
+
+
+        /*
+          DEFAULT FALLBACK
+        */
+
+        settings = {
+          menus: {}
+        };
+      }
+
+
+      /*
+        APPLY SETTINGS
+      */
+
+      const cards =
+        document.querySelectorAll(
+          ".tool-card"
+        );
+
 
       cards.forEach(card => {
-        card.addEventListener('click', (e) => {
-          if (e.target.closest('button')) return;
-          const link = card.getAttribute('data-link');
-          openLink(link);
-        });
 
-        const btn = card.querySelector('.open-link-btn');
-        if (btn) {
-          btn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            const link = card.getAttribute('data-link');
-            openLink(link);
-          });
+        const menuName =
+          card.dataset.menu;
+
+
+        const config =
+          settings?.menus?.[menuName] || {};
+
+
+        /*
+          enabled:
+          true  = tampil
+          false = hilang
+        */
+
+        const enabled =
+          config.enabled !== false;
+
+
+        /*
+          online:
+          true  = online
+          false = offline
+        */
+
+        const online =
+          config.online === true;
+
+
+        /*
+          LINK
+        */
+
+        const link =
+          config.link ||
+          card.dataset.defaultLink ||
+          "#";
+
+
+        /*
+          HIDE MENU
+        */
+
+        if (!enabled) {
+
+          card.style.display =
+            "none";
+
+          return;
         }
+
+
+        /*
+          SAVE LINK
+        */
+
+        card.dataset.link =
+          link;
+
+
+        const badge =
+          card.querySelector(
+            ".status-badge"
+          );
+
+
+        const statusText =
+          card.querySelector(
+            ".status-text"
+          );
+
+
+        const statusDot =
+          card.querySelector(
+            ".status-dot"
+          );
+
+
+        const statusLabel =
+          card.querySelector(
+            ".status-label"
+          );
+
+
+        const button =
+          card.querySelector(
+            ".open-link-btn"
+          );
+
+
+        /*
+          ONLINE
+        */
+
+        if (online) {
+
+          card.classList.remove(
+            "disabled-card"
+          );
+
+
+          badge.textContent =
+            "ONLINE";
+
+
+          badge.className =
+            "status-badge text-xs font-semibold px-3 py-1 rounded-full badge-online";
+
+
+          statusText.className =
+            "status-text text-blue-300 text-xs flex items-center gap-1";
+
+
+          statusDot.className =
+            "status-dot w-1.5 h-1.5 bg-green-400 rounded-full animate-pulse";
+
+
+          statusLabel.textContent =
+            "active";
+
+
+          button.disabled =
+            false;
+
+
+          button.classList.remove(
+            "disabled-btn"
+          );
+
+
+          button.innerHTML = `
+            Open
+            <i
+              data-lucide="external-link"
+              class="w-3.5 h-3.5"
+            ></i>
+          `;
+
+
+          /*
+            OPEN FUNCTION
+          */
+
+          const openTool = () => {
+
+            if (
+              link &&
+              link !== "#"
+            ) {
+
+              window.open(
+                link,
+                "_blank",
+                "noopener,noreferrer"
+              );
+            }
+          };
+
+
+          /*
+            CARD CLICK
+          */
+
+          card.addEventListener(
+            "click",
+            (event) => {
+
+              if (
+                event.target.closest(
+                  ".open-link-btn"
+                )
+              ) {
+
+                return;
+              }
+
+
+              openTool();
+
+            }
+          );
+
+
+          /*
+            BUTTON CLICK
+          */
+
+          button.addEventListener(
+            "click",
+            (event) => {
+
+              event.stopPropagation();
+
+              openTool();
+
+            }
+          );
+
+
+        } else {
+
+          /*
+            OFFLINE
+          */
+
+          card.classList.add(
+            "disabled-card"
+          );
+
+
+          badge.textContent =
+            "OFFLINE";
+
+
+          badge.className =
+            "status-badge text-xs font-semibold px-3 py-1 rounded-full badge-offline";
+
+
+          statusText.className =
+            "status-text text-slate-500 text-xs flex items-center gap-1";
+
+
+          statusDot.className =
+            "status-dot w-1.5 h-1.5 bg-slate-500 rounded-full";
+
+
+          statusLabel.textContent =
+            "unavailable";
+
+
+          button.disabled =
+            true;
+
+
+          button.classList.add(
+            "disabled-btn"
+          );
+
+
+          button.innerHTML = `
+            Offline
+            <i
+              data-lucide="wifi-off"
+              class="w-3.5 h-3.5"
+            ></i>
+          `;
+        }
+
       });
 
-      // Fallback logo jika gambar gagal load
-      const logoImg = document.querySelector('.logo-img');
-      if (logoImg) {
-        logoImg.addEventListener('error', function() {
-          this.style.display = 'none';
-          const fallback = this.nextElementSibling;
-          if (fallback) {
-            fallback.style.display = 'flex';
-          }
-        });
-      }
 
-      // Make sure cards are visible immediately if no scroll (mobile fix)
-      window.addEventListener('load', () => {
+      /*
+        RENDER LUCIDE LAGI
+      */
+
+      lucide.createIcons();
+
+
+      /*
+        REVEAL ANIMATION
+
+        Setelah settings selesai,
+        supaya menu yang enabled
+        bisa muncul normal.
+      */
+
+      const revealElements =
+        document.querySelectorAll(
+          ".reveal"
+        );
+
+
+      const observer =
+        new IntersectionObserver(
+          (entries) => {
+
+            entries.forEach(
+              entry => {
+
+                if (
+                  entry.isIntersecting
+                ) {
+
+                  entry.target.classList.add(
+                    "visible"
+                  );
+
+                  observer.unobserve(
+                    entry.target
+                  );
+                }
+
+              }
+            );
+
+          },
+          {
+            threshold: 0.08,
+            rootMargin:
+              "0px 0px -30px 0px"
+          }
+        );
+
+
+      revealElements.forEach(el => {
+
+        if (
+          el.style.display !== "none"
+        ) {
+
+          observer.observe(el);
+        }
+
+      });
+
+
+      /*
+        MOBILE / LOAD FIX
+      */
+
+      window.addEventListener(
+        "load",
+        () => {
+
+          revealElements.forEach(el => {
+
+            if (
+              el.style.display === "none"
+            ) {
+
+              return;
+            }
+
+
+            const rect =
+              el.getBoundingClientRect();
+
+
+            if (
+              rect.top <
+              window.innerHeight - 50
+            ) {
+
+              el.classList.add(
+                "visible"
+              );
+            }
+
+          });
+
+        }
+      );
+
+
+      /*
+        LANGSUNG CEK ELEMENT
+        YANG SUDAH ADA DI VIEWPORT
+      */
+
+      setTimeout(() => {
+
         revealElements.forEach(el => {
-          const rect = el.getBoundingClientRect();
-          if (rect.top < window.innerHeight - 100) {
-            el.classList.add('visible');
+
+          if (
+            el.style.display === "none"
+          ) {
+
+            return;
           }
+
+
+          const rect =
+            el.getBoundingClientRect();
+
+
+          if (
+            rect.top <
+            window.innerHeight
+          ) {
+
+            el.classList.add(
+              "visible"
+            );
+          }
+
         });
-      });
+
+      }, 100);
+
     })();
   </script>
+
 </body>
-        </html>
+</html>
