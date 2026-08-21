@@ -1,0 +1,34 @@
+{
+  "menus": {
+    "pingAnalyzer": {
+      "enabled": true,
+      "online": true,
+      "link": "https://ping-rmax.vercel.app/"
+    },
+    "visualGenerator": {
+      "enabled": true,
+      "online": true,
+      "link": "https://iqc-rmax.vercel.app/"
+    },
+    "panel": {
+      "enabled": true,
+      "online": false,
+      "link": "#"
+    },
+    "trackIp": {
+      "enabled": true,
+      "online": false,
+      "link": "#"
+    },
+    "apiHub": {
+      "enabled": false,
+      "online": false,
+      "link": "#"
+    },
+    "checker": {
+      "enabled": true,
+      "online": false,
+      "link": "#"
+    }
+  }
+}
