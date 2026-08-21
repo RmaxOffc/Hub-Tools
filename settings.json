@@ -1,12 +1,12 @@
 {
   "menus": {
     "pingAnalyzer": {
-      "enabled": true,
+      "enabled": false,
       "online": true,
       "link": "https://ping-rmax.vercel.app/"
     },
     "visualGenerator": {
-      "enabled": true,
+      "enabled": false,
       "online": true,
       "link": "https://iqc-rmax.vercel.app/"
     },
